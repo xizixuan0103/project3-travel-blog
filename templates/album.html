@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}相册{% endblock %}
+{% block content %}<section class="wrap journal">
+<div class="kicker">PHOTO JOURNAL</div><h1>旅行相册</h1>
+<div class="gallery">{% for image, caption, post in photos %}
+<figure><a href="{{ image.url }}"><img loading="lazy" src="{{ image.url }}" alt="{{ caption }}"></a>
+<figcaption><a href="{% url 'detail' post.pk %}">{{ caption }} ↗</a></figcaption></figure>
+{% empty %}<p>还没有公开的旅行照片。</p>{% endfor %}</div>
+</section>{% endblock %}

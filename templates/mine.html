@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}我的文章{% endblock %}
+{% block content %}<section class="narrow">
+<div class="kicker">{{ user.username }} / MY JOURNAL</div>
+<div class="row"><h1>我的文章</h1><a class="btn" href="{% url 'new' %}">＋ 写日记</a></div>
+{% if user.is_superuser %}<p><a class="under" href="{% url 'profile' %}">首页资料与背景</a>　<a class="under" href="{% url 'admin:index' %}">管理后台 ↗</a></p>{% endif %}
+{% for post in posts %}<div class="row line">
+<div class="grow"><span class="meta">{{ post.date_added|date:"Y.m.d" }}　{{ post.category }}</span>
+<h3><a href="{% url 'detail' post.pk %}">{{ post.title }}</a></h3></div>
+<a href="{% url 'edit' post.pk %}">编辑</a><a class="danger" href="{% url 'remove' post.pk %}">删除</a></div>
+{% empty %}<p>你还没有发布日记。</p>{% endfor %}
+</section>{% endblock %}

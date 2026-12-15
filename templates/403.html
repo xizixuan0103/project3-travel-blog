@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}无权修改{% endblock %}
+{% block content %}<section class="narrow"><div class="kicker">403 / ACCESS DENIED</div>
+<h1>无权修改</h1>{% if post %}
+<p>当前账号为 {{ user.username }}。《{{ post.title }}》仅限作者 {{ post.owner.username }} 修改，文章内容未变。</p>
+<a class="btn" href="{% url 'detail' post.pk %}">阅读原文</a>
+{% else %}<p>此操作需要管理员权限。</p><a class="under" href="/">返回首页</a>{% endif %}
+</section>{% endblock %}

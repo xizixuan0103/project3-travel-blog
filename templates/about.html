@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}关于我{% endblock %}
+{% block content %}<section class="narrow reading">
+<div class="kicker">ABOUT</div>
+{% if profile.avatar %}<img class="portrait" src="{{ profile.avatar.url }}" alt="个人头像">{% endif %}
+<h1>{{ profile.name|default:"关于我" }}</h1>
+{% if profile.bio %}{{ profile.bio|linebreaks }}{% else %}<p>山野之间 · 个人旅行日记与自然风光摄影</p>{% endif %}
+{% if user.is_superuser %}<a class="under" href="{% url 'profile' %}">编辑首页资料</a>　{% endif %}
+<a href="{% url 'home' %}#journal" class="under">浏览旅行日记 ↗</a>
+</section>{% endblock %}

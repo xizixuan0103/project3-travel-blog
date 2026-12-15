@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}{% if editing %}编辑文章{% else %}写日记{% endif %}{% endblock %}
+{% block content %}<section class="narrow">
+<div class="kicker">JOURNAL / {{ user.username }}</div>
+<h1>{% if editing %}编辑文章{% else %}写日记{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="editor">
+  {% csrf_token %}
+  {% if form.errors or photos.errors|first or photos.non_form_errors %}<p class="danger" role="alert">请检查下方信息，提交失败后需重新选择新照片。</p>{% endif %}
+  {{ form.non_field_errors }}
+  <datalist id="categories">
+    <option value="雪山"><option value="湖泊"><option value="森林"><option value="城市"><option value="徒步">
+    {% for item in categories %}<option value="{{ item }}">{% endfor %}
+  </datalist>
+  {% for field in form %}
+    <div class="field {% if field.name == 'location' or field.name == 'trip_date' %}half{% endif %}">
+      {{ field.label_tag }}{% if not field.field.required %}<small>选填</small>{% endif %}
+      {{ field.errors }}{{ field }}
+      {% if field.help_text %}<div class="hint">{{ field.help_text }}</div>{% endif %}
+    </div>
+  {% endfor %}
+  <div class="field">
+    <h3>正文照片</h3><p class="hint">可选，最多 20 张。支持 JPG、PNG 和 WebP，每张不超过 15 MB。请先移除不希望公开的定位信息。</p>
+    {{ photos.management_form }}{{ photos.non_form_errors }}
+    <div id="photoList">{% for f in photos %}<fieldset>{{ f.as_div }}</fieldset>{% endfor %}</div>
+    <template id="emptyPhoto"><fieldset>{{ photos.empty_form.as_div }}</fieldset></template>
+    <button type="button" class="subtle" id="addPhoto">＋ 再加一张</button>
+  </div>
+  <div class="field actions"><button class="btn">{% if editing %}保存修改{% else %}发布日记{% endif %}</button>
+    {% if editing %}<a href="{% url 'detail' form.instance.pk %}">取消</a>{% else %}<a href="{% url 'mine' %}">取消</a>{% endif %}
+  </div>
+</form></section>{% endblock %}

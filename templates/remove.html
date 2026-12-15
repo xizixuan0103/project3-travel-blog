@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}删除日记{% endblock %}
+{% block content %}<section class="compact"><h1>删除日记？</h1><p>《{{ post.title }}》将从博客中删除，操作无法撤销。</p>
+<form method="post">{% csrf_token %}<button class="btn red">确认删除</button>　<a href="{% url 'mine' %}">取消</a></form></section>{% endblock %}

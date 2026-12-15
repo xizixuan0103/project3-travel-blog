@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article class="reading narrow">
+  <div class="row"><a href="{% url 'home' %}#journal">← 全部日记</a>
+    {% if user == post.owner %}<a href="{% url 'edit' post.pk %}" class="under">编辑文章</a>{% endif %}
+  </div>
+  <div class="kicker">{{ post.category }}{% if post.location %}　/　{{ post.location }}{% endif %}</div>
+  <h1>{{ post.title }}</h1>
+  <div class="meta">{{ post.owner.username }}　·　发布于 {{ post.date_added|date:"Y.m.d H:i" }}{% if post.trip_date %}　·　旅行日期 {{ post.trip_date|date:"Y.m.d" }}{% endif %}</div>
+  {% if post.cover %}<img class="cover" src="{{ post.cover.url }}" alt="{{ post.title }}">{% endif %}
+  {% for paragraph, images in sections %}
+    <p>{{ paragraph|linebreaksbr }}</p>
+    {% for pic in images %}<figure><a href="{{ pic.image.url }}"><img src="{{ pic.image.url }}" alt="{{ pic.caption|default:post.title }}"></a>
+      {% if pic.caption %}<figcaption>{{ pic.caption }}</figcaption>{% endif %}</figure>{% endfor %}
+  {% endfor %}
+  <a href="{% url 'home' %}#journal" class="under">返回日记列表 ↩</a>
+</article>
+{% endblock %}

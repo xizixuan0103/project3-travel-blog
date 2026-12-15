@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}注册{% endblock %}
+{% block content %}<section class="compact"><div class="kicker">BEYOND THE PEAKS</div><h1>创建账号</h1>
+<form method="post">{% csrf_token %}{{ form.as_div }}<button class="btn">注册并登录</button></form>
+<p>已有账号？ <a href="{% url 'login' %}" class="under">登录</a></p></section>{% endblock %}

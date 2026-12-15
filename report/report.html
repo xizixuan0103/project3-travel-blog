@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:11.5pt/1.68 'SimSun',serif;color:#192f40}
+section{width:210mm;height:296mm;padding:22mm 24mm;position:relative;break-after:page}section:last-child{break-after:auto}
+h2{font:700 20pt 'Microsoft YaHei';margin:0 0 5mm;padding-bottom:3mm;border-bottom:1px solid #afc2cc}
+h3{font:700 13.5pt 'Microsoft YaHei';margin:5mm 0 2mm}
+p{margin:2mm 0}small{font-size:9.6pt;display:block;margin:4mm 0;color:#405361}
+section>small:last-child{position:absolute;bottom:10mm;left:24mm;right:24mm;border-top:1px solid #d3d8de;padding-top:2mm}
+figure{margin:3mm auto;text-align:center}img{width:100%;display:block;border:1px solid #c4d0d5}figcaption{font-size:10pt;margin-top:2mm}
+.flex{display:flex;align-items:center;justify-content:space-between}.flex img{width:49%}
+.flow{padding:6mm 1mm 3mm}.flow b{border:1px solid #506881;padding:2mm 4mm}.flow span{color:#a72b24}
+.cover{text-align:center;color:#111;padding-top:46mm;font:15pt/2 SimSun}.cover h1{font-size:29pt;margin:0 0 12mm}
+.cover div{display:flex;margin:0 auto 3mm;width:123mm;text-align:left}.cover b{width:32mm}.cover u{text-decoration:none;border-bottom:1px solid #333;text-align:center;flex:1;min-height:10mm}
+.cover footer{margin-top:20mm;font-size:16pt}
+</style><section class="cover"><h1>深 圳 大 学 实 验 报 告</h1><div><b>课程名称</b><u>Python程序设计</u></div><div><b>项目名称</b><u>基于 Django 的个人旅行博客</u></div><div><b>学　　院</b><u>人工智能学院</u></div><div><b>专　　业</b><u>人工智能</u></div><div><b>指导教师</b><u>樊超</u></div><div><b>报告人</b><u>席梓轩</u></div><div><b>学　　号</b><u>2025681060</u></div><div><b>实验时间</b><u>2026年12月14日—15日</u></div><div><b>提交时间</b><u>2026年12月15日</u></div><p>山野之间　 Beyond the Peaks</p><footer>教务处制</footer></section>
+<section><h2>1　实验目标与实现</h2><p>「山野之间」是一个公开阅读的个人旅行博客。访客能通过地点、分类或标题找到日记，登录用户可以发表文章。核心验证问题是：当两个人访问同一篇文章时，系统能否允许作者保存修改，同时拒绝另一人的修改？</p><h3>从访问页面到保存文章</h3><p>Django 项目 Blog 管理路由，应用 blogs 处理文章。首页显示站长资料，文章页显示实际发布者。站长和作者是两个独立身份，切换登录账号不会改写首页简介。</p>
+<figure><div class="flex flow"><b>浏览器</b> → <b>视图与路由</b> → <b>作者检查</b> → <b>保存记录</b></div>
+<div style="margin-left:27%;color:#a72b24">↓　非作者<br>拒绝修改</div>
+<figcaption>图 1　已登录用户提交编辑请求的处理流程</figcaption></figure>
+<h3>新增与编辑的区别</h3><p>新建时，服务器用当前登录用户设置 owner。编辑时，视图按主键查找原记录，在读取表单前核对作者，再把同一对象交给表单保存。表单不接受客户端指定的作者。即使标题相同，主键仍能区分不同文章。</p><h3>旅行记录与照片</h3><p>每篇 BlogPost 保存标题、正文、发布时间和作者。旅行日期允许补录，列表按发布时间和主键降序排列。Photo 保存所属文章、图片说明和段落位置，数据库事务保证文章记录与照片记录一起保存。</p>
+<h3>个人贡献与工具</h3><p><span style="color:#a72b24">站长确定旅行博客的主题和视觉方向，提供照片、个人资料，撰写四篇游记，并完成实际账号的编辑及权限演示。</span>项目使用 AI 辅助编写代码、测试和报告草稿。</p>
+<p>提交版本　v1.0.0<br><span style="font-size:9pt">GitHub　<a href="https://github.com/xizixuan0103/project3-travel-blog">https://github.com/xizixuan0103/project3-travel-blog</a></span></p>
+<small>山野之间　 /　 Project 3　　　　　　　　　　　　　　　　　　　　　　　　　 1</small></section>
+<section><h2>2　公开首页与文章列表</h2><p>未登录时，首页右上角显示登录入口，首屏展示 Xi Zixuan 的昵称与简介。向下浏览可见桂林、哈尔滨、三亚、阿勒泰四篇日记，每篇均标有发布日期、地点，并提供全文入口。</p>
+<figure><img style="width:65%;margin:auto" src="figs/guest.png"><figcaption>图 2a　访客首页与站长介绍</figcaption></figure><figure><img style="width:56%;margin:auto" src="figs/journals.png"><figcaption>图 2b　四篇公开旅行日记</figcaption></figure>
+<p>浏览器分别以 1280 和 390 像素宽度检查首页、文章详情、相册和写作页面。横版雪山照片在手机端居中裁切。游客直接访问新增页时，系统会跳转至登录页。</p><small>山野之间　 /　 Project 3　　　　　　　　　　　　　　　　　　　　　　　　　 2</small></section>
+<section><h2>3　作者编辑自己的旅行日记</h2><p>作者 XiZixuan 打开自己的三亚游记后，编辑表单载入已有标题、地点、旅行日期和正文。截图中选中了原标题，可在此处输入新标题并保存。</p><figure><img src="figs/author-edit.png"><figcaption>图 3a　作者账号打开三亚游记的编辑表单</figcaption></figure></section><section><h2>4　编辑权限与验证结果</h2><h3>作者保存修改</h3><p>作者 XiZixuan 将三亚游记标题末尾的“约会”改为“约定”。数据库核对显示，文章编号仍为 2，创建时间保持不变，修改时间已更新。下图为保存后的详情页。</p><figure><img style="width:74%;margin:auto" src="figs/author-saved.png"><figcaption>图 3b　三亚游记标题已保存为“约定”</figcaption></figure><h3>另一账号访问同一编辑页</h3><p>账号 x 打开同一篇三亚游记的编辑地址 /posts/2/edit/，页面显示 403，并指出该文章仅限作者 XiZixuan 修改。截图中的标题仍为作者保存的“约定”。</p><figure><img src="figs/author-denied.png"><figcaption>图 4　账号 x 修改他人文章被拒绝</figcaption></figure><p>Django 自动化测试共 13 项，全部通过，其中还验证了非作者直接提交修改和删除请求时会被拒绝。</p></section><section style="color:black;padding:30mm 20mm"><div style="height:227mm;border:1.2px solid;padding:13mm 7mm">
+<b>指导教师批阅意见：</b><p style="margin-top:73mm"><b>成绩评定：</b></p><div style="text-align:right;margin:36mm 12mm 25mm">指导教师签字：　　　　　　　　　<br><br>年　　　月　　　日</div><b>备注：</b></div>
+<div style="font-size:10pt;margin:3mm 0">注：1、报告内的项目或内容设置，可根据实际情况加以调整和补充。<br>　　2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。</div></section>

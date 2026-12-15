@@ -1,0 +1,28 @@
+{% load static %}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}山野之间{% endblock %} · Beyond the Peaks</title>
+  <link rel="stylesheet" href="{% static 'site.css' %}">
+  <script defer src="{% static 'site.js' %}"></script>
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<header><div class="wrap bar">
+  <a href="{% url 'home' %}" class="brand">山野之间<span>BEYOND THE PEAKS</span></a>
+  <button id="toggleNav" aria-controls="nav" aria-expanded="false">菜单 ☰</button>
+  <nav id="nav">
+    <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>首页</a>
+    <a href="{% url 'home' %}#journal">旅行日记</a>
+    <a href="{% url 'album' %}" {% if request.resolver_match.url_name == 'album' %}aria-current="page"{% endif %}>相册</a>
+    <a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>关于我</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'mine' %}">我的文章</a>
+      <a class="outline" href="{% url 'new' %}">＋ 写日记</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="textlink" title="{{ user.username }} 退出登录">退出</button></form>
+    {% else %}<a class="outline" href="{% url 'login' %}">登录</a>{% endif %}
+  </nav>
+</div></header>
+{% for msg in messages %}<div class="notice" role="status">{{ msg }}</div>{% endfor %}
+<main>{% block content %}{% endblock %}</main>
+<footer><div class="wrap bar"><span>© {% now "Y" %} 山野之间</span><a href="#top">回到顶部 ↑</a></div></footer>
+</body></html>

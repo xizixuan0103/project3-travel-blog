@@ -1,0 +1,212 @@
+% ============================================================
+%  深圳大学实验报告模板（SZU Experiment Report Template）
+% This template can be modified according to the specific requirements of your experiment or project.
+% Produced by: Chao Fan and Kewei Ou, AI School of SZU
+% ============================================================
+
+\documentclass[a4paper,12pt]{article}
+
+% ----------------------------
+% 中文与字体支持
+% ----------------------------
+\usepackage{fontspec}    % 字体支持
+\usepackage{xeCJK}       % 中文字体支持
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont[AutoFakeBold=2]{Noto Serif CJK SC}}{\setCJKmainfont[AutoFakeBold=2]{SimSun}} % 设置中文字体（Overleaf自带Noto字体）
+
+% ----------------------------
+% 页面设置与常用宏包
+% ----------------------------
+\usepackage{geometry}    % 页面边距控制
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+
+\usepackage{longtable}   % 支持长表格
+\usepackage{graphicx}    % 插入图片
+\usepackage{fancyhdr}    % 页眉页脚控制
+\usepackage{tikz}        % 绘制框线等图形
+\usetikzlibrary{calc}    % 坐标计算
+\usepackage{verbatim}    % 显示代码块
+\usepackage{float}       % 控制图片浮动位置（[H]参数）
+
+% ----------------------------
+% 页眉页脚设置
+% ----------------------------
+% \pagestyle{fancy}
+\fancyhf{} % 清空默认页眉页脚
+% \fancyhead[L]{深圳大学实验报告} % 左侧页眉文字
+\fancyhead[C]{} % 中间空
+\fancyhead[R]{} % 右侧空
+
+% ============================================================
+%                      文档开始
+% ============================================================
+
+\begin{document}
+
+% ============================================================
+% 封面页
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 \ 验  \ 报 \ 告}}\\[1.5cm]
+    
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python程序设计}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+\underline{\makebox[8cm][c]{基于 Django 的个人旅行博客}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+\underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+\underline{\makebox[8cm][c]{人工智能}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+\underline{\makebox[8cm][c]{樊超}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+\underline{\makebox[3cm][c]{席梓轩}}
+\hspace{0.5cm}
+\textbf{学号}
+\underline{\makebox[3cm][c]{2025681060}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+\underline{\makebox[8cm][c]{2026年12月14日—15日}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+\underline{\makebox[8cm][c]{2026年12月15日}}}\\[1.5cm]
+
+    \vspace{0.3cm}
+{\large 山野之间 \quad Beyond the Peaks}\\[0.3cm]
+
+\vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\newpage
+
+% ============================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\definecolor{ink}{HTML}{19364E}
+\definecolor{author}{HTML}{A72B24}
+\newcommand{\topic}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par}
+\newcommand{\heading}[1]{{\color{ink}\LARGE\bfseries #1}\par\smallskip}
+\newcommand{\evidence}[2]{\begin{center}\includegraphics[width=#1\linewidth]{figs/#2.png}\end{center}}
+\heading{1\quad 实验目标与实现}
+「山野之间」是一个公开阅读的个人旅行博客。访客能通过地点、分类或标题找到日记，登录用户可以发表文章。核心验证问题是：当两个人访问同一篇文章时，系统能否允许作者保存修改，同时拒绝另一人的修改？
+
+\topic{从访问页面到保存文章}
+Django 项目 Blog 管理路由，应用 blogs 处理文章。首页显示站长资料，文章页显示实际发布者。站长和作者是两个独立身份，切换登录账号不会改写首页简介。
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},box/.style={draw=ink,rounded corners=2pt,minimum height=9mm,minimum width=24mm}]
+\node[box] (a) at (0,0) {浏览器};
+\node[box] (b) at (3.6,0) {视图与路由};
+\node[box] (c) at (7.2,0) {作者检查};
+\node[box] (d) at (10.8,0) {保存记录};
+\node[box] (e) at (7.2,-1.55) {拒绝修改};
+\draw[->] (a)--(b);
+\draw[->] (b)--(c);
+\draw[->] (c)--node[above]{是}(d);
+\draw[->] (c)--node[right]{否}(e);
+\end{tikzpicture}
+
+{\small 图 1\quad 已登录用户提交编辑请求的处理流程}
+\end{center}
+\topic{新增与编辑的区别}
+新建时，服务器用当前登录用户设置 owner。编辑时，视图按主键查找原记录，在读取表单前核对作者，再把同一对象交给表单保存。表单不接受客户端指定的作者。即使标题相同，主键仍能区分不同文章。
+
+\topic{旅行记录与照片}
+每篇 BlogPost 保存标题、正文、发布时间和作者。旅行日期允许补录，列表按发布时间和主键降序排列。Photo 保存所属文章、图片说明和段落位置，数据库事务保证文章记录与照片记录一起保存。
+
+\topic{个人贡献与工具}
+{\color{author}站长确定旅行博客的主题和视觉方向，提供雪山照片、显示名与个人简介。}项目使用 AI 辅助编写代码、测试和报告草稿。
+
+{\small 提交版本：v1.0.0\\ GitHub 仓库：https://github.com/xizixuan0103/project3-travel-blog}
+\newpage
+\heading{2\quad 公开首页与文章列表}
+未登录时，首页右上角显示登录入口，首屏展示 Xi Zixuan 的昵称与简介。向下浏览可见桂林、哈尔滨、三亚、阿勒泰四篇日记，每篇均标有发布日期、地点，并提供全文入口。
+\evidence{0.65}{guest}
+\centerline{\small 图 2a\quad 访客首页与站长介绍}
+\evidence{0.56}{journals}
+\centerline{\small 图 2b\quad 四篇公开旅行日记}
+浏览器分别以 1280 和 390 像素宽度检查首页、文章详情、相册和写作页面。横版雪山照片在手机端居中裁切。游客直接访问新增页时，系统会跳转至登录页。
+\newpage
+\heading{3\quad 作者编辑自己的旅行日记}
+作者 XiZixuan 打开自己的三亚游记后，编辑表单载入已有标题、地点、旅行日期和正文。截图中选中了原标题，可在此处输入新标题并保存。
+\evidence{0.94}{author-edit}
+\centerline{\small 图 3a\quad 作者账号打开三亚游记的编辑表单}
+\newpage
+\heading{4\quad 编辑权限与验证结果}
+\topic{作者保存修改}
+作者 XiZixuan 将三亚游记标题末尾的“约会”改为“约定”。数据库核对显示，文章编号仍为 2，创建时间保持不变，修改时间已更新。下图为保存后的详情页。
+\evidence{0.74}{author-saved}
+\centerline{\small 图 3b\quad 三亚游记标题已保存为“约定”}
+\topic{另一账号访问同一编辑页}
+账号 x 打开同一篇三亚游记的编辑地址 /posts/2/edit/，页面显示 403，并指出该文章仅限作者 XiZixuan 修改。截图中的标题仍为作者保存的“约定”。
+\evidence{0.94}{author-denied}
+\centerline{\small 图 4\quad 账号 x 修改他人文章被拒绝}
+Django 自动化测试共 13 项，全部通过，其中还验证了非作者直接提交修改和删除请求时会被拒绝。
+\newpage
+% 批阅与成绩评定页
+% ============================================================
+
+% 绘制正文外框（包含批阅区域）
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[thick] 
+    ($(current page.north west)+(2cm,-3cm)$) 
+    rectangle 
+    ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+
+\vspace{1cm}
+
+% 批阅区
+\noindent \textbf{指导教师批阅意见：}
+\vspace{6cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent \textbf{成绩评定：}
+\vspace{2cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent
+\hfill
+\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+
+\hfill
+\textbf{年}\quad\quad
+\textbf{月}\quad\quad
+\textbf{日}\quad
+
+\vspace{1cm}
+
+% 备注部分
+\noindent \textbf{备注：}
+
+% 框外的注释
+\begin{tikzpicture}[remember picture, overlay]
+  \node[
+    anchor=north west,
+    inner sep=0pt,
+    text width=\dimexpr\paperwidth-4cm\relax
+  ] at ($(current page.south west)+(2cm,3.1cm)$) {
+    \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+      \small
+      \noindent
+      \textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+      \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。
+    \end{minipage}
+  };
+\end{tikzpicture}
+
+% ============================================================
+%                      文档结束
+% ============================================================
+
+\end{document}

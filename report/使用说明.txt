@@ -1,0 +1,4 @@
+Project3-Report.pdf 为直接浏览器排版的正式报告。report.html 是可编辑并打印为 PDF 的对应源码。
+仓库 https://github.com/xizixuan0103/project3-travel-blog
+提交标签 v1.0.0。
+main.tex 保留为 Overleaf 版本，可选择 XeLaTeX 编译。

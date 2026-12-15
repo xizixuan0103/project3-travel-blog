@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block bodyclass %}front{% endblock %}
+{% block content %}
+<section class="hero">
+  {% if profile.banner %}<img class="landscape" src="{{ profile.banner.url }}" alt="首页风景">
+  {% else %}<div class="frame"><img class="snow" src="{% static 'snow.jpg' %}" alt="暮色下的雪山与村庄灯火"></div>{% endif %}
+  <div class="wrap hero-text">
+    <div class="kicker">BEYOND THE PEAKS</div>
+    <h1>山野之间</h1>
+    <div class="byline">
+      {% if profile.avatar %}<img class="avatar" src="{{ profile.avatar.url }}" alt="头像">{% endif %}
+      <div>{% if profile.name %}<strong>{{ profile.name }}</strong>{% endif %}
+        {% if profile.bio %}<p>{{ profile.bio|truncatechars:100 }}</p>
+        {% else %}<p>个人旅行日记与自然风光摄影</p>{% endif %}
+      </div>
+    </div>
+    {% if user.is_superuser %}<a class="under" href="{% url 'profile' %}">编辑首页资料 ↗</a>{% endif %}
+  </div>
+  <div class="wrap down"><a href="#journal">浏览日记　↓</a><span>01　/　JOURNAL</span></div>
+</section>
+<section id="journal" class="wrap journal">
+  <div class="row">
+    <div><div class="kicker">TRAVEL JOURNAL</div><h2>旅行日记</h2></div>
+    <form class="search" method="get" action="{% url 'home' %}#journal" role="search">
+      {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
+      <input type="search" name="q" value="{{ q }}" placeholder="搜索地点、标题或正文" aria-label="搜索日记"><button>搜索</button>
+    </form>
+  </div>
+  {% if categories %}<div class="tags">
+    <a class="{% if not category %}on{% endif %}" href="?q={{ q|urlencode }}#journal">全部</a>
+    {% for tag in categories %}<a class="{% if tag == category %}on{% endif %}" href="?category={{ tag|urlencode }}&amp;q={{ q|urlencode }}#journal">{{ tag }}</a>{% endfor %}
+  </div>{% endif %}
+  <div class="cards">
+    {% for post in posts %}
+      <article class="entry">
+        <a href="{% url 'detail' post.pk %}">
+          {% if post.cover %}<div class="crop"><img loading="lazy" src="{{ post.cover.url }}" alt="{{ post.title }}"></div>{% endif %}
+          <div class="meta"><time>{{ post.date_added|date:"Y.m.d" }}</time> · {{ post.category }}{% if post.location %} · {{ post.location }}{% endif %}</div>
+          <h3>{{ post.title }}</h3>
+          <p>{% firstof post.summary post.text|truncatechars:96 %}</p>
+          <span class="under">阅读全文 ↗</span>
+        </a>
+      </article>
+    {% empty %}
+      <div class="empty">
+        {% if q or category %}<h3>没有找到相关日记</h3><a class="under" href="{% url 'home' %}#journal">清除筛选</a>
+        {% else %}<h3>还没有发布日记</h3>
+          {% if user.is_authenticated %}<a class="under" href="{% url 'new' %}">写下第一篇 ↗</a>{% endif %}
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

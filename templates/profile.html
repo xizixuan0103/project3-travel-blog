@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}首页资料{% endblock %}
+{% block content %}<section class="narrow"><div class="kicker">PROFILE</div><h1>首页资料</h1>
+<p>显示名和简介会出现在首页及「关于我」。建议使用横版背景，照片单张不超过 15 MB。</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_div }}
+<button class="btn">保存首页资料</button>　<a href="{% url 'home' %}">返回首页</a></form>
+</section>{% endblock %}
